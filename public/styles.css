@@ -428,3 +428,9 @@ html,body{width:100%;height:100%;min-height:0;overflow:hidden}
   #frame-host:not(:empty){padding:0 6px 8px}
   #proxy-frame{height:calc(100dvh - 100px);min-height:300px}
 }
+
+
+/* Ensure the home canvas always spans the full browser viewport. */
+.browser-area{width:100%;min-width:0}
+.browser{width:100%;min-width:0}
+.start-page{width:100%!important;max-width:none!important;align-self:stretch;flex:1 1 auto}
