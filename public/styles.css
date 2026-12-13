@@ -259,3 +259,32 @@ body.launch-gate .app-shell{display:none!important}
 #launch-zux{border:0;background:transparent;color:#f4efff;font:700 20px/1.2 system-ui,sans-serif;letter-spacing:.01em;padding:22px 30px;cursor:pointer}
 #launch-zux:hover{color:#cbb3ff}
 #launch-zux:focus-visible{outline:2px solid #cbb3ff;outline-offset:5px}
+
+
+/* ZUX.OS warm ember theme: background atmosphere + browser chrome accents */
+.browser{
+ background:
+  radial-gradient(ellipse at 59% 24%,rgba(255,112,25,.32) 0,rgba(255,91,10,.12) 17%,transparent 35%),
+  radial-gradient(ellipse at 77% 62%,rgba(194,62,9,.20) 0,transparent 39%),
+  radial-gradient(ellipse at 36% 77%,rgba(255,143,48,.12) 0,transparent 31%),
+  linear-gradient(132deg,#08090b 0%,#15100e 49%,#08090c 100%);
+ background-size:cover;background-position:center;
+}
+.tab-strip,.nav-toolbar{background:#100c0a;border-color:#38251a}
+.tab{background:#1b120d;border-color:#4a2c1b;color:#f4e8dc}
+.tab.active{border-color:#b9692c;box-shadow:0 -1px 12px #e77b2a22}
+.tab-favicon{color:#e59a55}
+.new-tab:hover,.nav-button:hover{background:#2b1b11;color:#ffc184}
+.address-row{border-color:#5b3822;background:#090909}
+.address-row:focus-within{border-color:#d17a36;box-shadow:0 0 0 2px #d17a3624}
+.address-icon{color:#d58a4c}
+.go-button,.start-search button{background:linear-gradient(135deg,#e69a51,#b85b1d);color:#1b0e06}
+.go-button:hover,.start-search button:hover{background:#f0a45c}
+.side-link:hover,.side-link.active{background:linear-gradient(100deg,#2b1a10,#21170f);border-color:#9a5729;color:#fff1df;box-shadow:inset 2px 0 #e78a3c,0 0 14px #d76d2422}
+.start-search{border-color:#684126;background:#100c0a}
+.start-search:focus-within{border-color:#d17a36;box-shadow:0 0 0 2px #d17a3624}
+.saved-heading{color:#d9a06b}
+.quick-links{display:none!important}
+.content-page .eyebrow{color:#e59a55}
+.small-action,.quick-grid button{border-color:#694126;background:#1a110b;color:#f7e6d5}
+.setting-row strong{color:#e9a15e}
