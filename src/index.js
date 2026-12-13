@@ -122,26 +122,26 @@ fastify.post("/api/session", async (request, reply) => {
   return reply.header("Set-Cookie", cookie).send({ token, expiresIn: 4 * 60 * 60 });
 });
 
-// Verify and serve BareMux's two browser runtime files explicitly.
-// This avoids ambiguity between Fastify's root static mount and package assets.
+// Serve BareMux directly from the package's published browser-asset directory.
+// The package helper is the supported Node entry point; mounting the directory
+// avoids a hand-written file route returning an unusable response to browsers.
 for (const asset of ["index.js", "worker.js"]) {
   const assetPath = resolve(baremuxPath, asset);
   const info = await stat(assetPath);
-  if (!info.isFile()) throw new Error(`BareMux asset is not a file: ${assetPath}`);
-  fastify.log.info({ asset, bytes: info.size }, "Verified BareMux browser asset");
-  fastify.get(`/baremux/${asset}`, async (_request, reply) => {
-    try {
-      const body = await readFile(assetPath);
-      return reply
-        .header("Cache-Control", "no-store")
-        .type("application/javascript; charset=utf-8")
-        .send(body);
-    } catch (error) {
-      fastify.log.error({ err: error, asset }, "Could not read BareMux browser asset");
-      return reply.code(500).type("text/plain").send("BareMux asset unavailable");
-    }
-  });
+  if (!info.isFile() || info.size === 0) {
+    throw new Error(`BareMux asset is missing or empty: ${assetPath}`);
+  }
+  fastify.log.info({ asset, bytes: info.size, assetPath }, "BareMux browser asset ready");
 }
+await fastify.register(fastifyStatic, {
+  root: baremuxPath,
+  prefix: "/baremux/",
+  decorateReply: false,
+  setHeaders(response) {
+    response.setHeader("Cache-Control", "no-store");
+    response.setHeader("X-Content-Type-Options", "nosniff");
+  }
+});
 await fastify.register(fastifyStatic, { root: publicPath, decorateReply: true, index: ["index.html"] });
 await fastify.register(fastifyStatic, { root: scramjetPath, prefix: "/scram/", decorateReply: false });
 await fastify.register(fastifyStatic, { root: libcurlPath, prefix: "/libcurl/", decorateReply: false });
