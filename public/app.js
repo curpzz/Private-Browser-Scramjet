@@ -1,4 +1,5 @@
 "use strict";
+window.__zuxAppScriptLoaded = true;
 const login = document.getElementById("login");
 const browser = document.getElementById("browser");
 const loginForm = document.getElementById("login-form");
