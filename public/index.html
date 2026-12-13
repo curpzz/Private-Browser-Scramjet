@@ -5,8 +5,8 @@
 <meta name="description" content="ZUX.OS browser">
 <title>ZUX.OS</title>
 <script>(()=>{const u=new URL(location.href);for(const k of [...u.searchParams.keys()])if(k.toLowerCase().startsWith("utm_"))u.searchParams.delete(k);if(u.href!==location.href)history.replaceState(history.state,"",u.pathname+u.search+u.hash)})();</script>
-<link rel="stylesheet" href="/styles.css?v=zux-reference-layout-1">
-<script src="/scram/scramjet.all.js"></script><script src="/register-sw.js?v=ub-12-baremux" defer></script><script src="/baremux/index.js?v=ub-13-baremux-sync"></script><script src="/app.js?v=zux-reference-layout-1" defer></script>
+<link rel="stylesheet" href="/styles.css?v=zux-layout-repair-2">
+<script src="/scram/scramjet.all.js"></script><script src="/register-sw.js?v=ub-12-baremux" defer></script><script src="/baremux/index.js?v=ub-13-baremux-sync"></script><script src="/app.js?v=zux-layout-repair-2" defer></script>
 </head>
 <body><div class="app-shell">
 <aside class="workspace">
@@ -14,12 +14,12 @@
 <nav class="side-nav">
 <button class="side-link active" data-page="home">⌂ <span>Home</span></button>
 <button class="side-link" data-page="games">🎮 <span>Games</span></button>
-<button class="side-link" data-target="https://www.youtube.com"><img class="side-app-logo" src="https://cdn.simpleicons.org/youtube/ff0033" alt=""> <span>YouTube</span></button>
-<button class="side-link" data-target="https://www.tiktok.com"><img class="side-app-logo" src="https://cdn.simpleicons.org/tiktok/ffffff" alt=""> <span>TikTok</span></button>
-<button class="side-link" data-target="https://discord.com/app"><img class="side-app-logo" src="https://cdn.simpleicons.org/discord/5865f2" alt=""> <span>Discord</span></button>
+<button class="side-link" data-target="https://www.youtube.com"><svg class="side-app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff1744"/><path d="M10 8.5 16 12l-6 3.5z" fill="#fff"/></svg> <span>YouTube</span></button>
+<button class="side-link" data-target="https://www.tiktok.com"><svg class="side-app-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a4.2 4.2 0 1 1-3.4-4.1" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round"/><path d="M14 3c.5 3.2 2.4 5.1 5.5 5.5" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round"/></svg> <span>TikTok</span></button>
+<button class="side-link" data-target="https://discord.com/app"><svg class="side-app-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#7188ff" d="M5 5.5A17 17 0 0 1 9 4l.5 1a13 13 0 0 1 5 0l.5-1a17 17 0 0 1 4 1.5c2 3 2.7 6 2.5 9.3a17 17 0 0 1-5 2.6l-1.1-1.8 1.6-.8-.4-.3a12 12 0 0 1-8.2 0l-.4.3 1.6.8L8.5 18a17 17 0 0 1-5-2.6C3.3 12 4 8.5 5 5.5Z"/><circle cx="9" cy="11" r="1.4" fill="#15111c"/><circle cx="15" cy="11" r="1.4" fill="#15111c"/></svg> <span>Discord</span></button>
 <button class="side-link" data-page="movies">▣ <span>Movies</span></button>
 <button class="side-link" data-page="blocklands">🧱 <span>Minecraft</span></button>
-<button class="side-link" data-target="https://www.roblox.com"><img class="side-app-logo roblox-logo" src="https://cdn.simpleicons.org/roblox/ffffff" alt=""> <span>Roblox</span></button>
+<button class="side-link" data-target="https://www.roblox.com"><svg class="side-app-logo roblox-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="m6 2 16 4-4 16L2 18z"/><path fill="#15111c" d="m10 9 5 1-1 5-5-1z"/></svg> <span>Roblox</span></button>
 <button class="side-link" data-page="settings">⚙ <span>Settings</span></button>
 </nav><div class="sidebar-bottom"><div class="version-mark">✦</div><div><strong>ZUX.OS</strong><span>v3.0</span></div></div>
 </aside>
@@ -32,12 +32,12 @@
 <div class="clock-card"><button class="clock-close" aria-label="Close">×</button><div class="clock-time">11:47 PM</div><div class="clock-date">Sun, Dec 14, 2026</div><span class="clock-spark">✦</span></div>
 <form id="start-search" class="start-search"><span>⌕</span><input id="start-address" type="text" placeholder="Search the web..."><button type="submit" aria-label="Search">→</button></form>
 <div class="app-launcher">
-<button class="app-tile" data-target="https://www.youtube.com"><span class="app-icon youtube-icon"><img src="https://cdn.simpleicons.org/youtube/ff0033" alt="YouTube"></span><span>YouTube</span></button>
-<button class="app-tile" data-target="https://www.tiktok.com"><span class="app-icon tiktok-icon"><img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="TikTok"></span><span>TikTok</span></button>
-<button class="app-tile" data-target="https://discord.com/app"><span class="app-icon discord-icon"><img src="https://cdn.simpleicons.org/discord/5865f2" alt="Discord"></span><span>Discord</span></button>
+<button class="app-tile" data-target="https://www.youtube.com"><span class="app-icon youtube-icon"><svg viewBox="0 0 24 24" aria-label="YouTube"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff1744"/><path d="m10 8 7 4-7 4z" fill="#fff"/></svg></span><span>YouTube</span></button>
+<button class="app-tile" data-target="https://www.tiktok.com"><span class="app-icon tiktok-icon"><svg viewBox="0 0 24 24" aria-label="TikTok"><path d="M14 3v11.2a4.2 4.2 0 1 1-3.4-4.1M14 3c.5 3.2 2.4 5.1 5.5 5.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><span>TikTok</span></button>
+<button class="app-tile" data-target="https://discord.com/app"><span class="app-icon discord-icon"><svg viewBox="0 0 24 24" aria-label="Discord"><path fill="#7188ff" d="M5 5.5A17 17 0 0 1 9 4l.5 1a13 13 0 0 1 5 0l.5-1a17 17 0 0 1 4 1.5c2 3 2.7 6 2.5 9.3a17 17 0 0 1-5 2.6l-1.1-1.8 1.6-.8-.4-.3a12 12 0 0 1-8.2 0l-.4.3 1.6.8L8.5 18a17 17 0 0 1-5-2.6C3.3 12 4 8.5 5 5.5Z"/><circle cx="9" cy="11" r="1.4" fill="#15111c"/><circle cx="15" cy="11" r="1.4" fill="#15111c"/></svg></span><span>Discord</span></button>
 <button class="app-tile" data-page="movies"><span class="app-icon movies-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 4v5m6-5v5m-6 4v7m6-7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span>Movies</span><small>CinemaOS</small></button>
-<button class="app-tile" data-page="blocklands"><span class="app-icon minecraft-icon"><img src="https://cdn.jsdelivr.net/gh/edent/SuperTinyIcons/images/svg/minecraft.svg" alt="Minecraft"></span><span>Minecraft</span></button>
-<button class="app-tile" data-target="https://www.roblox.com"><span class="app-icon roblox-icon"><img src="https://cdn.simpleicons.org/roblox/ffffff" alt="Roblox"></span><span>Roblox</span></button>
+<button class="app-tile" data-page="blocklands"><span class="app-icon minecraft-icon"><svg viewBox="0 0 24 24" aria-label="Minecraft"><path fill="#67b84f" d="M2 6 12 1l10 5-10 5z"/><path fill="#87502e" d="M2 6v12l10 5V11z"/><path fill="#633b2c" d="M12 11v12l10-5V6z"/><path fill="#b27a43" d="m5 8 2 1v3l-2-1zm4 2 2 1v3l-2-1zm5 1 2-1v3l-2 1z"/></svg></span><span>Minecraft</span></button>
+<button class="app-tile" data-target="https://www.roblox.com"><span class="app-icon roblox-icon"><svg viewBox="0 0 24 24" aria-label="Roblox"><path fill="#fff" d="m6 2 16 4-4 16L2 18z"/><path fill="#15111c" d="m10 9 5 1-1 5-5-1z"/></svg></span><span>Roblox</span></button>
 <button class="app-tile" data-page="games"><span class="app-icon more-icon">＋</span><span>More</span></button>
 </div></div>
 <section id="history-page" class="content-page hidden"><p class="eyebrow">YOUR RECENT ACTIVITY</p><h1>History.</h1><button id="clear-history" class="small-action">Clear history</button><div id="history-list" class="empty-panel">Your history is empty</div></section>
