@@ -127,12 +127,11 @@ async function initializeScramjet() {
     throw new Error("The proxy session is not ready. Reload and try again.");
   }
 
-  // Load the package's native ESM browser entry. This avoids relying on
-  // the UMD global, which some browsers can reject as a classic script.
-  const bareMuxModule = await import("/baremux/index.mjs?v=zux-baremux-esm-20261213");
-  const BareMuxConnection = bareMuxModule.BareMuxConnection;
+  // Load BareMux from its preloaded UMD browser bundle. This avoids a
+  // runtime dynamic import, which Safari was failing to fetch.
+  const BareMuxConnection = window.BareMux?.BareMuxConnection;
   if (typeof BareMuxConnection !== "function") {
-    throw new Error("BareMux's browser module loaded, but BareMuxConnection was not exported.");
+    throw new Error("BareMux browser bundle did not initialize. Reload and try again.");
   }
   connection = new BareMuxConnection("/baremux/worker.js");
   // Keep the Wisp endpoint canonical: libcurl requires the URL to end in "/".
