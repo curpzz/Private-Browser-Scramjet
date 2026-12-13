@@ -127,27 +127,12 @@ async function initializeScramjet() {
     throw new Error("The proxy session is not ready. Reload and try again.");
   }
 
-  // Make BareMux loading self-healing: some browsers can retain a failed
-  // first request for the classic bundle. Retry it with a fresh URL and give
-  // a precise error if the server does not return the expected global.
-  let BareMuxConnection = window.BareMux?.BareMuxConnection;
+  // Load the package's native ESM browser entry. This avoids relying on
+  // the UMD global, which some browsers can reject as a classic script.
+  const bareMuxModule = await import("/baremux/index.mjs?v=zux-baremux-esm-20261213");
+  const BareMuxConnection = bareMuxModule.BareMuxConnection;
   if (typeof BareMuxConnection !== "function") {
-    await new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = "/baremux/index.js?v=zux-baremux-retry-20261213";
-      script.async = true;
-      script.onload = () => {
-        const Constructor = window.BareMux?.BareMuxConnection;
-        if (typeof Constructor === "function") resolve();
-        else reject(new Error("BareMux file loaded, but its BareMuxConnection export was missing."));
-      };
-      script.onerror = () => reject(new Error("BareMux bundle request failed at /baremux/index.js. The server did not deliver the runtime file."));
-      document.head.appendChild(script);
-    });
-    BareMuxConnection = window.BareMux?.BareMuxConnection;
-  }
-  if (typeof BareMuxConnection !== "function") {
-    throw new Error("BareMux did not initialize. Reload once; if it repeats, the server's /baremux/index.js asset needs repair.");
+    throw new Error("BareMux's browser module loaded, but BareMuxConnection was not exported.");
   }
   connection = new BareMuxConnection("/baremux/worker.js");
   // Keep the Wisp endpoint canonical: libcurl requires the URL to end in "/".
