@@ -399,3 +399,32 @@ html,body{width:100%;height:100%;min-height:0;overflow:hidden}
  .status{left:68px;max-width:calc(100% - 80px)}
  #frame-host:not(:empty){padding:0 8px 8px}
 }
+
+
+/* Fix the empty home-page frame area: it was flex-growing into a black band. */
+.browser{
+  height:calc(100dvh - 40px);
+  min-height:0;
+  flex:1 1 auto;
+}
+.start-page{
+  min-height:calc(100dvh - 85px);
+  flex:0 0 auto;
+}
+#frame-host:empty{display:none}
+#frame-host:not(:empty){
+  display:block;
+  flex:1 1 auto;
+  min-height:0;
+  padding:0 12px 12px;
+}
+#proxy-frame{
+  height:calc(100dvh - 110px);
+  min-height:320px;
+}
+@media(max-width:760px){
+  .browser{height:calc(100dvh - 40px)}
+  .start-page{min-height:calc(100dvh - 85px)}
+  #frame-host:not(:empty){padding:0 6px 8px}
+  #proxy-frame{height:calc(100dvh - 100px);min-height:300px}
+}
