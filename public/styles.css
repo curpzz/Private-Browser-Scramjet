@@ -349,3 +349,22 @@ html,body{margin:0;min-height:100%;background:#070709;color:#f6f1fa}
 .app-icon{border-color:#503447!important;background:rgba(8,7,11,.88)!important}
 .side-link:hover,.side-link.active{border-color:#8054a0!important;box-shadow:0 0 16px #a45bdb33,inset 0 0 12px #a45bdb18!important}
 @media(max-width:760px){.start-page:before{background-position:center!important}.clock-card{z-index:3}}
+
+
+/* Accurate app artwork and screenshot-scale icon proportions */
+.side-app-logo{width:20px;height:20px;flex:0 0 20px;object-fit:contain;display:block}
+.side-link{gap:12px}
+.app-icon{overflow:hidden}
+.app-icon img{display:block;width:48px;height:48px;object-fit:contain}
+.app-icon.youtube-icon img{width:49px;height:36px}
+.app-icon.tiktok-icon img{width:43px;height:43px}
+.app-icon.discord-icon img{width:48px;height:48px}
+.app-icon.minecraft-icon img{width:49px;height:49px;image-rendering:pixelated}
+.app-icon.roblox-icon img{width:43px;height:43px}
+.app-icon.movies-icon svg{width:39px;height:39px}
+.roblox-logo{filter:brightness(0) invert(1)}
+@media(max-width:760px){
+ .side-app-logo{width:20px;height:20px}
+ .app-icon img{width:39px;height:39px}
+ .app-icon.youtube-icon img{width:42px;height:31px}
+}
