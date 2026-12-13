@@ -133,15 +133,20 @@ for (const asset of ["index.js", "worker.js"]) {
   }
   fastify.log.info({ asset, bytes: info.size, assetPath }, "BareMux browser asset ready");
 }
-await fastify.register(fastifyStatic, {
-  root: baremuxPath,
-  prefix: "/baremux/",
-  decorateReply: false,
-  setHeaders(response) {
-    response.setHeader("Cache-Control", "no-store");
-    response.setHeader("X-Content-Type-Options", "nosniff");
-  }
-});
+// Serve BareMux with explicit routes and an explicit JavaScript MIME type.
+// This avoids static-plugin prefix/root ambiguity and prevents browsers from
+// rejecting the runtime under X-Content-Type-Options: nosniff.
+for (const asset of ["index.js", "worker.js"]) {
+  const assetPath = resolve(baremuxPath, asset);
+  fastify.get(`/baremux/${asset}`, async (_request, reply) => {
+    const source = await readFile(assetPath, "utf8");
+    return reply
+      .header("Cache-Control", "no-store")
+      .header("X-Content-Type-Options", "nosniff")
+      .type("application/javascript; charset=utf-8")
+      .send(source);
+  });
+}
 await fastify.register(fastifyStatic, { root: publicPath, decorateReply: true, index: ["index.html"] });
 await fastify.register(fastifyStatic, { root: scramjetPath, prefix: "/scram/", decorateReply: false });
 await fastify.register(fastifyStatic, { root: libcurlPath, prefix: "/libcurl/", decorateReply: false });
