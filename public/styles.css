@@ -314,3 +314,38 @@ html,body{margin:0;min-height:100%;background:#070709;color:#f6f1fa}
 .content-page{width:min(900px,calc(100% - 44px));margin:6vh auto}.content-page h1{color:#fff}.content-page .eyebrow{color:#e78b43}
 .quick-grid button,.small-action{border-color:#754321;background:#1a100b;color:#f8e6d6}.setting-row{border-color:#4a3047;background:#100d13}.setting-row strong{color:#e78b43}
 @media(max-width:760px){.workspace{width:65px;flex-basis:65px;padding:12px 5px}.brand{justify-content:center;padding:0 0 20px}.brand>div:last-child,.side-link span,.sidebar-bottom>div:last-child{display:none}.side-link{justify-content:center;padding:9px 4px}.sidebar-bottom{justify-content:center;padding:8px 0}.tab{min-width:150px}.nav-toolbar{padding:5px 7px;gap:2px}.nav-button{width:25px;flex-basis:25px}.clock-card{top:12px;right:12px;width:190px;padding:12px}.clock-time{font-size:22px}.clock-date{font-size:11px}.start-search{width:94%;margin-bottom:24px}.app-launcher{gap:13px;width:100%}.app-tile{min-width:72px;font-size:11px}.app-icon{width:67px;height:62px;font-size:28px}.status{left:68px}}
+
+
+/* ZUX.OS apocalyptic nightscape home — CSS-rendered, lightweight wallpaper */
+.start-page{
+  background:
+    radial-gradient(ellipse at 74% 85%,rgba(232,91,25,.34),transparent 25%),
+    radial-gradient(ellipse at 55% 48%,rgba(255,111,37,.13),transparent 27%),
+    radial-gradient(ellipse at 48% 100%,#35150f 0%,#140b0d 28%,transparent 55%),
+    linear-gradient(180deg,#09080d 0%,#110b11 46%,#1b0e0d 100%)!important;
+}
+.start-page:before{
+  inset:0!important;
+  background:
+    radial-gradient(ellipse at 58% 29%,#ffb36a 0%,#d85b25 2%,#742b1c 7%,#30151a 15%,#130d15 21%,transparent 22%),
+    radial-gradient(ellipse at 58% 30%,transparent 0 19%,rgba(255,126,54,.19) 20%,transparent 21%),
+    radial-gradient(ellipse at 58% 30%,transparent 0 22%,rgba(255,92,34,.09) 23%,transparent 25%),
+    radial-gradient(ellipse at 8% 56%,rgba(117,48,39,.30),transparent 27%),
+    radial-gradient(ellipse at 92% 48%,rgba(96,40,35,.35),transparent 28%),
+    linear-gradient(166deg,transparent 0 61%,rgba(0,0,0,.35) 62%,rgba(0,0,0,.9) 100%)!important;
+  filter:blur(1.5px);
+}
+.start-page:after{
+  height:31%!important;
+  background:
+    linear-gradient(180deg,transparent 0%,rgba(9,7,9,.34) 24%,rgba(5,5,7,.92) 100%),
+    repeating-linear-gradient(177deg,transparent 0 13px,rgba(245,119,55,.12) 14px,transparent 16px),
+    radial-gradient(ellipse at 57% 0%,rgba(235,102,42,.42),transparent 45%)!important;
+  border-top:1px solid rgba(234,115,58,.25);
+}
+.start-page .clock-card{z-index:2}
+.start-page .start-search,.start-page .app-launcher{position:relative;z-index:1}
+.start-search{border-color:#65402f!important;background:rgba(8,7,10,.84)!important}
+.app-icon{border-color:#503447!important;background:rgba(8,7,11,.88)!important}
+.side-link:hover,.side-link.active{border-color:#8054a0!important;box-shadow:0 0 16px #a45bdb33,inset 0 0 12px #a45bdb18!important}
+@media(max-width:760px){.start-page:before{background-position:center!important}.clock-card{z-index:3}}
