@@ -125,7 +125,7 @@ fastify.post("/api/session", async (request, reply) => {
 // Serve BareMux directly from the package's published browser-asset directory.
 // The package helper is the supported Node entry point; mounting the directory
 // avoids a hand-written file route returning an unusable response to browsers.
-for (const asset of ["index.js", "worker.js"]) {
+for (const asset of ["index.js", "index.mjs", "worker.js"]) {
   const assetPath = resolve(baremuxPath, asset);
   const info = await stat(assetPath);
   if (!info.isFile() || info.size === 0) {
@@ -136,7 +136,7 @@ for (const asset of ["index.js", "worker.js"]) {
 // Serve BareMux with explicit routes and an explicit JavaScript MIME type.
 // This avoids static-plugin prefix/root ambiguity and prevents browsers from
 // rejecting the runtime under X-Content-Type-Options: nosniff.
-for (const asset of ["index.js", "worker.js"]) {
+for (const asset of ["index.js", "index.mjs", "worker.js"]) {
   const assetPath = resolve(baremuxPath, asset);
   fastify.get(`/baremux/${asset}`, async (_request, reply) => {
     const source = await readFile(assetPath, "utf8");
