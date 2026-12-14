@@ -11,9 +11,7 @@ const status = document.getElementById("status");
 const frameHost = document.getElementById("frame-host");
 const embedded = new URLSearchParams(location.search).get("embed") === "1";
 const parentOrigin = "https://schools-math.higgsfield.app";
-let sessionToken = null;
-let scramjet = null;
-let connection = null;
+
 
 const RESET_VERSION = "zux-clean-reset-20261031";
 async function cleanResetOnce() {
@@ -51,201 +49,28 @@ function normalizeTarget(value) {
   return "https://duckduckgo.com/?q=" + encodeURIComponent(input);
 }
 
-async function unlock(pin) {
-  const response = await fetch("/api/session", {
-    method: "POST",
-    credentials: "same-origin",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ pin })
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok || !data.token) throw new Error(data.error || "Unable to unlock browser.");
-  sessionToken = data.token;
-}
-
-async function recoverIndexedDBState() {
-  // Clear only this site's local proxy databases and worker caches.
-  try {
-    if (indexedDB.databases) {
-      const databases = await indexedDB.databases();
-      await Promise.all(databases.filter((db) => db.name).map((db) =>
-        new Promise((resolve) => {
-          const request = indexedDB.deleteDatabase(db.name);
-          request.onsuccess = request.onerror = request.onblocked = () => resolve();
-        })
-      ));
-    }
-  } catch (error) {
-    console.warn("Could not enumerate local databases:", error);
-  }
-  try {
-    const registrations = await navigator.serviceWorker.getRegistrations();
-    await Promise.all(registrations.map((registration) => registration.unregister()));
-  } catch (error) {
-    console.warn("Could not reset service workers:", error);
-  }
-  try {
-    const names = await caches.keys();
-    await Promise.all(names.map((name) => caches.delete(name)));
-  } catch (error) {
-    console.warn("Could not clear local worker caches:", error);
-  }
-}
-
-async function handleStorageFailure(error) {
-  const message = String(error?.message || error || "");
-  if (!/object store|IDBDatabase|IndexedDB/i.test(message)) return false;
-  const key = "zux-idb-recovery-attempted";
-  if (sessionStorage.getItem(key) === "1") return false;
-  sessionStorage.setItem(key, "1");
-  loginError.textContent = "Repairing browser storage… this page will reload.";
-  await recoverIndexedDBState();
-  location.reload();
-  return true;
-}
-
-async function prepareScramjetDatabase() {
-  // Scramjet v1's worker opens "$scramjet" without an upgrade handler.
-  // Create every required object store on the page before the worker starts.
-  await new Promise((resolve, reject) => {
-    const request = indexedDB.open("$scramjet", 1);
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      for (const store of ["config", "cookies", "redirectTrackers", "referrerPolicies", "publicSuffixList"]) {
-        if (!db.objectStoreNames.contains(store)) db.createObjectStore(store);
-      }
-    };
-    request.onsuccess = () => { request.result.close(); resolve(); };
-    request.onerror = () => reject(request.error || new Error("Could not initialize Scramjet storage."));
-    request.onblocked = () => reject(new Error("Scramjet storage is busy. Close other ZUX OS tabs and reload."));
-  });
-}
-
-async function initializeScramjet() {
-  if (scramjet) return;
-  if (!sessionToken || !validSessionLocally(sessionToken)) {
-    throw new Error("The proxy session is not ready. Reload and try again.");
-  }
-
-  // Load BareMux from its preloaded UMD browser bundle. This avoids a
-  // runtime dynamic import, which Safari was failing to fetch.
-  const BareMuxConnection = window.BareMux?.BareMuxConnection;
-  if (typeof BareMuxConnection !== "function") {
-    throw new Error("BareMux browser bundle did not initialize. Reload and try again.");
-  }
-  connection = new BareMuxConnection("/baremux/worker.js");
-  // Keep the Wisp endpoint canonical: libcurl requires the URL to end in "/".
-  // The short-lived session is sent separately as a scoped HttpOnly cookie.
-  const wispUrl = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/wisp/";
-  await connection.setTransport("/libcurl/index.mjs", [{ websocket: wispUrl }]);
-
-  await prepareScramjetDatabase();
-  // Match the Scramjet 1.1.0 reference app: initialize the controller
-  // before registering the service worker, then let the worker take control.
-  const { ScramjetController } = $scramjetLoadController();
-  scramjet = new ScramjetController({
-    files: {
-      wasm: "/scram/scramjet.wasm.wasm",
-      all: "/scram/scramjet.all.js",
-      sync: "/scram/scramjet.sync.js"
-    }
-  });
-  await scramjet.init();
-  await registerSW();
-}
-
 async function openTarget(raw) {
-  if (!sessionToken || !validSessionLocally(sessionToken)) {
-    sessionToken = null;
-    throw new Error("Your proxy session expired. Reload the browser to reconnect.");
-  }
   const target = normalizeTarget(raw);
-  status.textContent = "Starting secure proxy…";
-  await initializeScramjet();
-  status.textContent = "Building browser tab…";
+  status.textContent = "Opening directly…";
   frameHost.replaceChildren();
   document.getElementById("start-page")?.classList.add("hidden");
-  const frame = scramjet.createFrame();
-  frame.frame.id = "proxy-frame";
-  frame.frame.title = "Scramjet website view";
-  frameHost.appendChild(frame.frame);
-  frame.go(target);
-  window.saveTabFrame?.(frame.frame);
-  window.setTabTitle?.(new URL(target).hostname.replace(/^www\\./,""));
-  status.textContent = "Opening " + new URL(target).hostname + " through Scramjet…";
+  const frame = document.createElement("iframe");
+  frame.id = "direct-frame";
+  frame.title = "Website";
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  frame.allow = "fullscreen; autoplay; gamepad";
+  frame.src = target;
+  frameHost.appendChild(frame);
+  window.saveTabFrame?.(frame);
+  window.setTabTitle?.(new URL(target).hostname.replace(/^www\./,""));
+  status.textContent = "Loaded direct link: " + new URL(target).hostname;
   return target;
 }
 
-function validSessionLocally(token) {
-  try {
-    const payload = token.split(".")[0];
-    const decoded = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/")));
-    return Number.isFinite(decoded.exp) && decoded.exp > Date.now();
-  } catch {
-    return false;
-  }
-}
-
-if (embedded) {
-  document.body.classList.add("embed-mode");
-  login.classList.add("hidden");
-  browser.classList.remove("hidden");
-  status.textContent = "Waiting for secure proxy handoff…";
-  window.addEventListener("message", async (event) => {
-    if (event.origin !== parentOrigin || event.source !== window.parent) return;
-    const message = event.data;
-    if (!message || typeof message !== "object") return;
-
-    if (message.type === "private-browser:unlock") {
-      try {
-        if (!sessionToken) await unlock(message.pin);
-        await initializeScramjet();
-        const target = await openTarget(message.target);
-        notifyParent("private-browser:ready", { hostname: new URL(target).hostname });
-      } catch (error) {
-        notifyParent("private-browser:error", { message: error?.message || "Could not start Scramjet." });
-      }
-      return;
-    }
-
-    if (message.type === "private-browser:navigate") {
-      try {
-        const target = await openTarget(message.target);
-        notifyParent("private-browser:page-loaded", { hostname: new URL(target).hostname });
-      } catch (error) {
-        notifyParent("private-browser:error", { message: error?.message || "Could not open that website." });
-      }
-      return;
-    }
-
-    if (message.type === "private-browser:lock") {
-      sessionToken = null;
-      frameHost.replaceChildren();
-      status.textContent = "Proxy locked.";
-      notifyParent("private-browser:locked");
-    }
-  });
-}
-
-if (!embedded) {
-  (async () => {
-    status.textContent = "Refreshing browser components…";
-    try {
-      await cleanResetOnce();
-      await unlock("");
-      await initializeScramjet();
-      login.classList.add("hidden");
-      browser.classList.remove("hidden");
-      status.textContent = "Ready. Enter a website above.";
-    } catch (error) {
-      const recovered = await handleStorageFailure(error).catch(() => false);
-      if (!recovered) {
-        loginError.textContent = error?.message || "Could not start the browser.";
-        status.textContent = error?.message || "Could not start the browser.";
-      }
-    }
-  })();
-}
+// Direct mode: no proxy session, worker, or transport initialization.
+login?.classList.add("hidden");
+browser?.classList.remove("hidden");
+status.textContent = "Ready. Direct browsing enabled.";
 
 browseForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -264,7 +89,7 @@ browseForm.addEventListener("submit", async (event) => {
 });
 
 
-/* Intro shortcut and always-proxied workspace navigation */
+/* Intro shortcut and direct workspace navigation */
 (() => {
  const intro=document.getElementById("intro");
  const dismiss=()=>{intro?.classList.add("dismissed");sessionStorage.setItem("zux-intro-seen","1")};
