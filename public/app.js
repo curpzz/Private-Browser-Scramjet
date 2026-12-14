@@ -10,6 +10,20 @@ const addressInput = document.getElementById("address");
 const status = document.getElementById("status");
 const frameHost = document.getElementById("frame-host");
 const embedded = new URLSearchParams(location.search).get("embed") === "1";
+
+function setStatus(message, target = "") {
+  status.replaceChildren(document.createTextNode(message));
+  if (target) {
+    const link = document.createElement("a");
+    link.href = target;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "status-open-link";
+    link.textContent = "Open in new tab ↗";
+    status.append(" ", link);
+  }
+}
+
 const parentOrigin = "https://schools-math.higgsfield.app";
 
 
@@ -51,7 +65,7 @@ function normalizeTarget(value) {
 
 async function openTarget(raw) {
   const target = normalizeTarget(raw);
-  status.textContent = "Opening directly…";
+  setStatus("Requesting " + new URL(target).hostname + "…");
   frameHost.replaceChildren();
   document.getElementById("start-page")?.classList.add("hidden");
   const frame = document.createElement("iframe");
@@ -63,19 +77,19 @@ async function openTarget(raw) {
   frameHost.appendChild(frame);
   window.saveTabFrame?.(frame);
   window.setTabTitle?.(new URL(target).hostname.replace(/^www\./,""));
-  status.textContent = "Loaded direct link: " + new URL(target).hostname;
+  setStatus("Requested " + new URL(target).hostname + ". If the frame stays blank, that site may block embedded viewing.", target);
   return target;
 }
 
 // Direct mode: no proxy session, worker, or transport initialization.
 login?.classList.add("hidden");
 browser?.classList.remove("hidden");
-status.textContent = "Ready. Direct browsing enabled.";
+setStatus("Ready. Enter a website or search term.");
 
 browseForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   try { await openTarget(addressInput.value); }
-  catch (error) { status.textContent = error?.message || "Could not open that site."; }
+  catch (error) { setStatus(error?.message || "Could not open that site."); }
 });
 
 /* Intro shortcut and direct workspace navigation */
@@ -90,21 +104,21 @@ browseForm.addEventListener("submit", async (event) => {
  const show=name=>{pages.forEach(p=>document.getElementById(p==="home"?"start-page":p+"-page")?.classList.toggle("hidden",p!==name));document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===name))};
  const launchGame=(url,name)=>{
   const popup=window.open(url,"_blank","popup=yes,width=1280,height=820,resizable=yes,scrollbars=yes");
-  if(!popup){status.textContent="Pop-up blocked. Allow pop-ups for this ZUX OS site, then try again.";return;}
+  if(!popup){setStatus("Pop-up blocked. Allow pop-ups for this ZUX.OS site, then try again.");return;}
   popup.focus();
-  status.textContent=name+" opened in its own window.";
+  setStatus(name+" opened in a new tab or window.");
  };
  const launchMineral=()=>launchGame("https://mineral.surge.sh/","Minecraft");
  const launchMin=()=>launchGame("https://dobberr.github.io/min/","Minecraft 2");
- document.querySelectorAll(".side-link[data-page]").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{
   const page=b.dataset.page;
-  if(page==="blocklands"){show(page);return;}
   show(page);
+  if(page==="history") render();
  }));
  document.getElementById("open-mineral")?.addEventListener("click",launchMineral);
  document.getElementById("open-min")?.addEventListener("click",launchMin);
  document.querySelectorAll("[data-target]").forEach(b=>b.addEventListener("click",()=>{addressInput.value=b.dataset.target;show("home");browseForm.requestSubmit()}));
- document.addEventListener("zux-home",()=>{frameHost.replaceChildren();document.getElementById("start-page")?.classList.remove("hidden");pages.filter(p=>p!=="home").forEach(p=>document.getElementById(p+"-page")?.classList.add("hidden"));document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page==="home"));addressInput.value="";status.textContent="Home";setTabTitle("New");window.scrollTo({top:0,left:0,behavior:"instant"});document.querySelector(".browser-area")?.scrollTo({top:0,left:0,behavior:"instant"});});
+ document.addEventListener("zux-home",()=>{frameHost.replaceChildren();document.getElementById("start-page")?.classList.remove("hidden");pages.filter(p=>p!=="home").forEach(p=>document.getElementById(p+"-page")?.classList.add("hidden"));document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page==="home"));addressInput.value="";setStatus("Home");setTabTitle("New");window.scrollTo({top:0,left:0,behavior:"instant"});document.querySelector(".browser-area")?.scrollTo({top:0,left:0,behavior:"instant"});});
  // A compact multi-tab strip: each tab keeps its own loaded page while switching.
  const tabHost=document.getElementById("tabs");let tabCounter=1,activeTab=1;const tabData=new Map([[1,{title:"New",node:null}]]);
  const renderTabs=()=>{tabHost.replaceChildren();for(const [id,data] of tabData){const b=document.createElement("button");b.className="tab"+(id===activeTab?" active":"");b.dataset.tabId=id;b.innerHTML='<span class="tab-favicon">◎</span><span class="tab-title"></span><span class="tab-close">×</span>';b.querySelector(".tab-title").textContent=data.title;b.addEventListener("click",e=>{if(e.target.closest(".tab-close")){closeTab(id);return;}switchTab(id)});tabHost.appendChild(b)}};
