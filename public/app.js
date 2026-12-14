@@ -76,6 +76,7 @@ async function openTarget(raw) {
   setStatus("Loading " + hostname + " inside ZUX.OS…");
   const frame = document.createElement("iframe");
   frame.className = "zux-site-frame";
+  frame.style.cssText = "display:block;width:100%;height:100%;min-height:70vh;border:0;background:#111";
   frame.title = hostname;
   frame.referrerPolicy = "strict-origin-when-cross-origin";
   frame.setAttribute("sandbox", "allow-scripts allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox");
