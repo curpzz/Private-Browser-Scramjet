@@ -65,19 +65,17 @@ function normalizeTarget(value) {
 
 async function openTarget(raw) {
   const target = normalizeTarget(raw);
-  setStatus("Requesting " + new URL(target).hostname + "…");
-  frameHost.replaceChildren();
-  document.getElementById("start-page")?.classList.add("hidden");
-  const frame = document.createElement("iframe");
-  frame.id = "direct-frame";
-  frame.title = "Website";
-  frame.referrerPolicy = "strict-origin-when-cross-origin";
-  frame.allow = "fullscreen; autoplay; gamepad";
-  frame.src = target;
-  frameHost.appendChild(frame);
-  window.saveTabFrame?.(frame);
-  window.setTabTitle?.(new URL(target).hostname.replace(/^www\./,""));
-  setStatus("Requested " + new URL(target).hostname + ". If the frame stays blank, that site may block embedded viewing.", target);
+  const hostname = new URL(target).hostname;
+  // Open destinations as ordinary top-level pages. Many sites deliberately
+  // block iframe embedding, so an iframe cannot provide reliable navigation.
+  const popup = window.open(target, "_blank");
+  if (popup) {
+    try { popup.opener = null; } catch {}
+    window.setTabTitle?.(hostname.replace(/^www\./, ""));
+    setStatus("Opened " + hostname + " in a new tab.", target);
+  } else {
+    setStatus("Pop-up blocked. Allow pop-ups for this site, then open the link:", target);
+  }
   return target;
 }
 
