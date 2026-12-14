@@ -16,10 +16,10 @@ function setStatus(message, target = "") {
   if (target) {
     const link = document.createElement("a");
     link.href = target;
-    link.target = "_blank";
+    link.target = "_self";
     link.rel = "noopener noreferrer";
     link.className = "status-open-link";
-    link.textContent = "Open in new tab ↗";
+    link.textContent = "Open here ↗";
     status.append(" ", link);
   }
 }
@@ -100,10 +100,8 @@ browseForm.addEventListener("submit", async (event) => {
  const pages=["home","history","games","blocklands","movies","calculator","settings"];
  const show=name=>{pages.forEach(p=>document.getElementById(p==="home"?"start-page":p+"-page")?.classList.toggle("hidden",p!==name));document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.page===name))};
  const launchGame=(url,name)=>{
-  const popup=window.open(url,"_blank","popup=yes,width=1280,height=820,resizable=yes,scrollbars=yes");
-  if(!popup){setStatus("Pop-up blocked. Allow pop-ups for this ZUX.OS site, then try again.");return;}
-  popup.focus();
-  setStatus(name+" opened in a new tab or window.");
+  setStatus("Opening "+name+" in this tab…");
+  location.assign(url);
  };
  const launchMineral=()=>launchGame("https://mineral.surge.sh/","Minecraft");
  const launchMin=()=>launchGame("https://dobberr.github.io/min/","Minecraft 2");
