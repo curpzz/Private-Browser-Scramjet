@@ -66,16 +66,15 @@ function normalizeTarget(value) {
 async function openTarget(raw) {
   const target = normalizeTarget(raw);
   const hostname = new URL(target).hostname;
-  // Open destinations as ordinary top-level pages. Many sites deliberately
-  // block iframe embedding, so an iframe cannot provide reliable navigation.
-  const popup = window.open(target, "_blank");
-  if (popup) {
-    try { popup.opener = null; } catch {}
-    window.setTabTitle?.(hostname.replace(/^www\./, ""));
-    setStatus("Opened " + hostname + " in a new tab.", target);
-  } else {
-    setStatus("Pop-up blocked. Allow pop-ups for this site, then open the link:", target);
-  }
+  // Navigate in this same tab; do not create a popup or a second tab.
+  // Top-level navigation works for sites that refuse iframe embedding.
+  try {
+    const historyKey = "zux-history";
+    const history = JSON.parse(localStorage.getItem(historyKey) || "[]");
+    localStorage.setItem(historyKey, JSON.stringify([target, ...history.filter(item => item !== target)].slice(0, 50)));
+  } catch (error) { console.warn("Could not save browsing history:", error); }
+  setStatus("Opening " + hostname + " in this tab…");
+  location.assign(target);
   return target;
 }
 
