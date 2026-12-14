@@ -73,8 +73,19 @@ async function openTarget(raw) {
     const history = JSON.parse(localStorage.getItem(historyKey) || "[]");
     localStorage.setItem(historyKey, JSON.stringify([target, ...history.filter(item => item !== target)].slice(0, 50)));
   } catch (error) { console.warn("Could not save browsing history:", error); }
-  setStatus("Opening " + hostname + " in this tab…");
-  location.assign(target);
+  setStatus("Loading " + hostname + " inside ZUX.OS…");
+  const frame = document.createElement("iframe");
+  frame.className = "zux-site-frame";
+  frame.title = hostname;
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  frame.setAttribute("sandbox", "allow-scripts allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox");
+  frame.src = target;
+  frame.addEventListener("load", () => setStatus("Loaded inside ZUX.OS: " + hostname));
+  frame.addEventListener("error", () => setStatus("The site could not be displayed inside ZUX.OS."));
+  frameHost.replaceChildren(frame);
+  document.getElementById("start-page")?.classList.add("hidden");
+  window.saveTabFrame?.(frame);
+  window.setTabTitle?.(hostname);
   return target;
 }
 
