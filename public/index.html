@@ -6,7 +6,7 @@
 <title>ZUX.OS</title>
 <script>(()=>{const u=new URL(location.href);for(const k of [...u.searchParams.keys()])if(k.toLowerCase().startsWith("utm_"))u.searchParams.delete(k);if(u.href!==location.href)history.replaceState(history.state,"",u.pathname+u.search+u.hash)})();</script>
 <link rel="stylesheet" href="/styles.css?v=zux-fullwidth-startup-4">
-<script src="/scram/scramjet.all.js"></script><script src="/baremux/index.js?v=zux-baremux-umd-20261213"></script><script src="/register-sw.js?v=ub-12-baremux" defer></script><script src="/app.js?v=zux-baremux-umd-20261213" defer></script>
+<script src="/app.js?v=zux-direct-mode-20261214" defer></script>
 <script>
 (()=>{window.setTimeout(()=>{const s=document.getElementById("status");if(!s||s.textContent.trim()!=="Starting browser…")return;if(window.__zuxAppScriptLoaded){s.textContent="App script loaded; browser initialization is still pending.";s.style.color="#ffb36b";}else{s.textContent="app.js did not execute. Check its network response.";s.style.color="#ffb36b";}},8000)})();
 </script>
@@ -48,7 +48,7 @@
 <section id="blocklands-page" class="content-page hidden"><h1>Minecraft.</h1><div class="minecraft-launch-wrap"><button class="minecraft-launch-button" id="open-mineral" type="button">Minecraft</button><button class="minecraft-launch-button minecraft-launch-secondary" id="open-min" type="button">Minecraft 2</button></div></section>
 <section id="movies-page" class="content-page hidden"><p class="eyebrow">WATCH SOMETHING</p><h1>Movies.</h1><div class="quick-grid"><button data-target="https://cinemaos-v2vercel.app">Open CinemaOS</button></div></section>
 <section id="calculator-page" class="content-page hidden"><h1>Calculator.</h1><div class="calculator"><input id="calc-display" type="text" value="0" readonly><div class="calculator-keys"><button data-calc="clear">C</button><button data-calc="back">⌫</button><button data-calc="op">÷</button><button data-calc="op">×</button><button>7</button><button>8</button><button>9</button><button data-calc="op">−</button><button>4</button><button>5</button><button>6</button><button data-calc="op">+</button><button>1</button><button>2</button><button>3</button><button data-calc="equals">=</button><button class="calc-zero">0</button><button>.</button></div></div></section>
-<section id="settings-page" class="content-page hidden"><h1>Settings.</h1><div class="setting-row">Browsing mode <strong>Scramjet Proxy · Always on</strong></div></section>
+<section id="settings-page" class="content-page hidden"><h1>Settings.</h1><div class="setting-row">Browsing mode <strong>Direct browsing · No proxy</strong></div></section>
 <p id="status" class="status" aria-live="polite">Starting browser…</p><div id="frame-host"></div><footer class="browser-footer"><span>ZUX.OS</span><span>Private browsing workspace</span><span>v3.0</span></footer>
 </section></main></div>
 <script>document.addEventListener("DOMContentLoaded",()=>{const f=document.getElementById("start-search"),a=document.getElementById("address"),s=document.getElementById("start-address");f?.addEventListener("submit",e=>{e.preventDefault();a.value=s.value;document.getElementById("browse-form").requestSubmit()});document.querySelector(".clock-close")?.addEventListener("click",()=>document.querySelector(".clock-card")?.remove());document.querySelector(".nav-button[aria-label='Back']")?.addEventListener("click",()=>history.back());document.querySelector(".nav-button[aria-label='Forward']")?.addEventListener("click",()=>history.forward());});</script>
