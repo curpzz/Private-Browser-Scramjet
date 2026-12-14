@@ -48,7 +48,7 @@ function normalizeTarget(value) {
   if (/^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}([/:?#]|$)/i.test(input)) {
     return new URL(/^https?:\/\//i.test(input) ? input : "https://" + input).href;
   }
-  return "https://www.google.com/search?q=" + encodeURIComponent(input);
+  return "https://duckduckgo.com/?q=" + encodeURIComponent(input);
 }
 
 async function unlock(pin) {
