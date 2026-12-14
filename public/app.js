@@ -110,10 +110,10 @@ browseForm.addEventListener("submit", async (event) => {
  };
  const launchMineral=()=>launchGame("https://mineral.surge.sh/","Minecraft");
  const launchMin=()=>launchGame("https://dobberr.github.io/min/","Minecraft 2");
- document.querySelectorAll(".side-link[data-page]").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{
   const page=b.dataset.page;
-  if(page==="blocklands"){show(page);return;}
   show(page);
+  if(page==="history") render();
  }));
  document.getElementById("open-mineral")?.addEventListener("click",launchMineral);
  document.getElementById("open-min")?.addEventListener("click",launchMin);
